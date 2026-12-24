@@ -88,6 +88,8 @@
     background:linear-gradient(180deg,#ffe08a,#f0a83a);box-shadow:0 10px 30px rgba(240,168,58,.35);transition:transform .15s}
   button.big:hover{transform:scale(1.05)}
   button.big:disabled{filter:grayscale(1);opacity:.6;cursor:wait}
+  #saveInfo{font-size:13px;color:var(--gold);margin:-8px 0 14px;min-height:0}
+  #reset{pointer-events:auto;background:none;border:none;color:var(--dim);font-size:13px;text-decoration:underline;cursor:pointer;margin-left:14px;padding:10px 4px}
   .tip{font-size:12px;color:rgba(255,255,255,.45);margin-top:16px}
   #pause .box{text-align:center;padding:30px 50px}
   #pause h2{margin:0 0 10px;font-size:32px;letter-spacing:6px}
@@ -208,7 +210,8 @@
       <div><span class="key">嗅探</span>标出附近的蘑菇</div><div><span class="key">下雨</span>呼唤一场雨</div>
       <div><span class="key">尝尝</span>尝一口（慎重！）</div><div><span class="key">快进</span>按住让时间飞逝</div>
     </div>
-    <button id="go" class="big" disabled>正在生成森林…</button>
+    <div id="saveInfo"></div>
+    <button id="go" class="big" disabled>正在生成森林…</button><button id="reset" class="hidden">重新开始</button>
     <div class="tip">提示：大树根下、树干上、倒木上、空地里，不同蘑菇长在不同地方。下雨时蘑菇会在你身边冒出来——戴上耳机听雨吧。</div>
   </div>
 </div>
@@ -1675,7 +1678,7 @@ $('#go').addEventListener('click', () => {
   Snd.init(); state.started = true; $('#start').classList.add('hidden'); $('#hud').classList.remove('hidden'); lock();
   if (MOBILE) { $('#touch').classList.remove('hidden'); try { const fs = document.documentElement.requestFullscreen; if (fs) fs.call(document.documentElement).catch(() => { }); } catch (e) { } }
   player.y = groundY(player.x, player.z);
-  setTimeout(() => msg('欢迎来到秋天的森林。四处走走，找找蘑菇吧！', 3500), 600);
+  setTimeout(() => msg(state.returning ? `欢迎回来！今天是第 ${state.day} 天，森林里的蘑菇都换了新位置。` : '欢迎来到秋天的森林。四处走走，找找蘑菇吧！', 3500), 600);
   setTimeout(() => msg(K('小技巧：按 F 用鼻子嗅一嗅，附近的蘑菇会被标出来', '小技巧：点「嗅探」用鼻子嗅一嗅，附近的蘑菇会被标出来'), 4000), 5200);
   setTimeout(() => msg(K('想听雨吗？按 Y 呼唤一场雨（戴上耳机更好）。对着蘑菇按 R 可以拍拍它。', '想听雨吗？点「下雨」呼唤一场雨（戴上耳机更好）。对着蘑菇点「拍拍」可以拍拍它。'), 4500), 10000);
 });
@@ -2001,10 +2004,38 @@ function frame() {
   renderer.render(scene, camera);
 }
 
+/* ================= save / load ================= */
+const SAVE_KEY = 'mushroom-forest-save-v1';
+function saveGame() {
+  if (!state.started || state.test) return;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, discovered: [...state.discovered], counts: state.counts, picked: state.picked, basket: state.basket, day: state.day, hour: state.hour, t: Date.now() })); } catch (e) { }
+}
+function loadGame() {
+  try {
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (!d || d.v !== 1) return null;
+    const ok = id => typeof id === 'string' && SP[id];
+    state.discovered = new Set((d.discovered || []).filter(ok));
+    state.counts = {}; for (const k in d.counts || {}) if (ok(k)) state.counts[k] = +d.counts[k] || 0;
+    state.basket = (d.basket || []).filter(ok);
+    state.picked = +d.picked || 0; state.day = Math.max(1, +d.day || 1);
+    if (d.hour >= 0 && d.hour < 24) state.hour = +d.hour;
+    return d;
+  } catch (e) { return null; }
+}
+setInterval(saveGame, 5000);
+addEventListener('pagehide', saveGame);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+$('#reset').addEventListener('click', () => {
+  if ($('#reset').dataset.sure !== '1') { $('#reset').dataset.sure = '1'; $('#reset').textContent = '确定清空进度？再点一次'; return; }
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) { }
+  location.reload();
+});
+
 /* ================= boot ================= */
 function boot() {
   const t0 = performance.now();
   buildTerrain(); placeTrees(); buildTrees(); buildLogsAndRocks(); buildGround(); camp = buildCamp(); buildHosts(); buildShafts();
+  if (!location.hash.startsWith('#test')) rand = mulberry32((Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0); // new mushroom spots every visit
   for (const sp of SPECIES) { sp.alive = 0; let guard = 0; while (sp.alive < sp.count && guard++ < 60) spawnSpecies(sp); }
   seedGiants();
   // guarantee a few friendly finds near camp
@@ -2012,7 +2043,14 @@ function boot() {
   makeThumbs();
   $('#lineup').innerHTML = SPECIES.map((s, i) => `<img src="${s.thumb}" title="${s.name}" style="animation-delay:${-i * 0.18}s">`).join('');
   refreshBasket();
-  const b = $('#go'); b.disabled = false; b.textContent = '进入森林';
+  const saved = location.hash.startsWith('#test') ? null : loadGame();
+  refreshBasket();
+  const b = $('#go'); b.disabled = false; b.textContent = saved ? '继续采菌' : '进入森林';
+  if (saved) {
+    state.returning = true;
+    $('#saveInfo').textContent = `上次玩到第 ${state.day} 天 · 图鉴 ${state.discovered.size}/${SPECIES.length} · 已采 ${state.picked} 朵 · 篮子里 ${state.basket.length} 朵（这次蘑菇换了新位置）`;
+    $('#reset').classList.remove('hidden');
+  }
   console.log('world built in', Math.round(performance.now() - t0), 'ms; mushrooms', shrooms.length);
   if (location.hash.startsWith('#test')) {
     state.test = true; $('#go').click(); if (location.search.includes('night')) state.hour = 22;
