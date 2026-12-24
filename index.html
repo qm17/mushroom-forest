@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>林间采菌记</title>
 <meta name="claude:search" content="A 3D first-person mushroom foraging game set in a procedurally generated forest with giant trees, rain and day-night cycles. Players walk the woods, pick and pat around twenty kinds of wild mushrooms, and learn which are edible or poisonous. Similar to a cozy walking-simulator or nature exploration game, with ambient ASMR rain sounds.">
 <style>
@@ -107,6 +107,54 @@
   .b-ok{color:var(--ok)} .b-warn{color:var(--warn)} .b-toxic{color:var(--bad)} .b-deadly{color:var(--deadly)} .b-legend{color:var(--legend)}
   .card p{font-size:12px;color:var(--dim);line-height:1.5;margin:4px 0 0}
   .card .cnt{position:absolute;right:10px;top:8px;font-size:12px;color:var(--gold)}
+
+  /* touch controls (phones / tablets) */
+  #touch{position:fixed;inset:0;touch-action:none;-webkit-touch-callout:none}
+  #tz{position:absolute;inset:0;touch-action:none}
+  #stick{position:absolute;left:calc(70px + env(safe-area-inset-left));bottom:calc(70px + env(safe-area-inset-bottom));width:120px;height:120px;margin:0 0 -60px -60px;border-radius:50%;
+    background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);pointer-events:none;transition:opacity .2s;opacity:.55}
+  #stick.on{opacity:1;transition:none}
+  #knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,245,220,.55);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  #tbtns{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  #tbtns .row{display:flex;gap:8px;align-items:flex-end}
+  .tb{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,240,200,.3);background:rgba(18,26,20,.55);color:var(--ink);
+    font:600 13px/1 -apple-system,"PingFang SC",sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;padding:0;white-space:nowrap}
+  .tb.big{width:76px;height:76px;font-size:17px;background:rgba(255,207,90,.28);border-color:rgba(255,207,90,.6)}
+  .tb.mid{width:62px;height:62px;font-size:15px}
+  .tb.on{background:rgba(255,207,90,.85);color:#1d2a16}
+  .tb:active,.tb.down{transform:scale(.92);background:rgba(255,255,255,.3)}
+  body.mobile #keys{display:none}
+  body.mobile #topleft{left:calc(10px + env(safe-area-inset-left));top:10px;width:170px;padding:8px 10px}
+  body.mobile #clock{font-size:13px;margin-bottom:4px}
+  body.mobile #topright{right:calc(10px + env(safe-area-inset-right));top:10px;width:92px;height:92px}
+  body.mobile #radar{width:92px;height:92px}
+  body.mobile #senseCd{bottom:-20px;font-size:11px}
+  body.mobile #scorebox{right:calc(108px + env(safe-area-inset-right));top:10px;min-width:0;padding:6px 10px}
+  body.mobile #value{font-size:18px}
+  body.mobile #rank,body.mobile #dex{font-size:11px}
+  body.mobile #basket{left:calc(10px + env(safe-area-inset-left));bottom:auto;top:84px;max-width:44vw;padding:4px 6px;gap:3px}
+  body.mobile .chip img{width:22px;height:22px}
+  body.mobile #toasts{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:10px}
+  body.mobile .toast{width:min(300px,56vw);padding:6px 10px 6px 6px}
+  body.mobile .toast img{width:40px;height:40px}
+  body.mobile #msg{font-size:16px;top:18%}
+  body.mobile #prompt{font-size:13px}
+  body.mobile #eatHint{bottom:auto;top:calc(50% + 60px)}
+  body.mobile #start{overflow:auto;align-items:flex-start}
+  body.mobile #start .box{margin:auto;padding:16px}
+  body.mobile #start h1{font-size:40px;letter-spacing:6px}
+  body.mobile #start .sub{font-size:13px;margin:6px 0 12px;letter-spacing:1px}
+  body.mobile #lineup{min-height:0;margin-bottom:10px}
+  body.mobile #lineup img{width:38px;height:38px}
+  body.mobile .ctrl{grid-template-columns:repeat(2,auto);font-size:13px;gap:6px 16px;margin-bottom:16px}
+  body.mobile #cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  body.mobile #guide .inner{padding:14px;max-height:92vh}
+  body.mobile #hand{font-size:52px}
+  @media (max-width:480px){
+    .tb{width:42px;height:42px;font-size:12px}.tb.mid{width:54px;height:54px;font-size:14px}.tb.big{width:66px;height:66px;font-size:16px}
+    #tbtns .row{gap:6px} #stick{left:calc(62px + env(safe-area-inset-left))}
+    body.mobile #topleft{width:140px} body.mobile #scorebox{right:calc(10px + env(safe-area-inset-right));top:128px}
+  }
 </style>
 </head>
 <body>
@@ -130,6 +178,14 @@
   <div id="floats"></div>
   <div id="keys">WASD 移动 · Shift 奔跑 · 空格 跳 · E/左键 采摘 · R/右键 拍拍 · Q 尝一口 · F 嗅探 · Y 下雨/放晴 · Tab 图鉴 · 按住 N 快进</div>
 </div>
+<div id="touch" class="hidden">
+  <div id="tz"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns">
+    <div class="row"><button class="tb" data-a="guide">图鉴</button><button class="tb" data-a="fast">快进</button><button class="tb" data-a="rain" id="tbRain">下雨</button><button class="tb" data-a="sense">嗅探</button><button class="tb" data-a="eat">尝尝</button></div>
+    <div class="row"><button class="tb" data-a="jump">跳</button><button class="tb mid" data-a="pat">拍拍</button><button class="tb big" data-a="pick" id="tbPick">采摘</button></div>
+  </div>
+</div>
 <div id="vignette"></div>
 <div id="tiny"></div>
 <div id="fade"></div>
@@ -145,6 +201,12 @@
       <div><span class="key">Q</span>尝一口（慎重！）</div><div><span class="key">Tab</span>蘑菇图鉴</div>
       <div><span class="key">R</span>拍拍蘑菇</div><div><span class="key">Y</span>呼唤一场雨</div>
       <div><span class="key">Shift</span>奔跑</div><div><span class="key">N</span>按住快进时间</div>
+    </div>
+    <div class="ctrl" id="ctrlTouch" style="display:none">
+      <div><span class="key">左手</span>拖动摇杆走路，推到底奔跑</div><div><span class="key">右手</span>滑动屏幕环顾</div>
+      <div><span class="key">采摘</span>对准蘑菇，点按钮或点屏幕</div><div><span class="key">拍拍</span>拍一拍蘑菇</div>
+      <div><span class="key">嗅探</span>标出附近的蘑菇</div><div><span class="key">下雨</span>呼唤一场雨</div>
+      <div><span class="key">尝尝</span>尝一口（慎重！）</div><div><span class="key">快进</span>按住让时间飞逝</div>
     </div>
     <button id="go" class="big" disabled>正在生成森林…</button>
     <div class="tip">提示：大树根下、树干上、倒木上、空地里，不同蘑菇长在不同地方。下雨时蘑菇会在你身边冒出来——戴上耳机听雨吧。</div>
@@ -190,16 +252,22 @@ function worley(x, y, z) {
   return [Math.sqrt(f1), Math.sqrt(f2)];
 }
 
+/* ================= device ================= */
+const MOBILE = /[?&]mobile/.test(location.search) || (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches) || (/iPhone|iPad|Android/i.test(navigator.userAgent) && 'ontouchstart' in window);
+const LQ = MOBILE ? 0.4 : 1; // vegetation density scale on phones
+if (MOBILE) document.body.classList.add('mobile');
+const K = (desk, mob) => MOBILE ? mob : desk;
+
 /* ================= renderer / scene ================= */
 const canvas = $('#game');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.25 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x9fb8a8, 0.014);
 const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 1200);
@@ -209,7 +277,7 @@ addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); ca
 const hemi = new THREE.HemisphereLight(0xbcd4ff, 0x4a4030, 0.9); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2dd, 2.4);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.setScalar(MOBILE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 180 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
@@ -523,7 +591,7 @@ function buildGround() {
   }
   const grassGeo = merge(parts);
   const grassItems = [];
-  for (let i = 0; i < 120000 && grassItems.length < 42000; i++) {
+  for (let i = 0; i < 120000 && grassItems.length < 42000 * LQ; i++) {
     const x = rr(-168, 168), z = rr(-168, 168); if (Math.hypot(x, z) > 170) continue;
     const cl = isClearing(x, z), pn = pineness(x, z);
     const dens = cl ? 0.95 : 0.22 * (1 - pn * 0.8) * (fbm(x * 0.05, z * 0.05, 2, 12) > 0.5 ? 1.6 : 0.5);
@@ -551,7 +619,7 @@ function buildGround() {
     fparts.push({ geom: g, color: (x, y) => tmpC.set(0x2f5a22).lerp(col(0x7aa03a), smoothstep(0, 0.5, y)) });
   }
   const fernItems = [];
-  for (let i = 0; i < 12000 && fernItems.length < 2200; i++) {
+  for (let i = 0; i < 12000 && fernItems.length < 2200 * Math.max(LQ, 0.6); i++) {
     const x = rr(-165, 165), z = rr(-165, 165); if (Math.hypot(x, z) > 166 || isClearing(x, z)) continue;
     if (rand() > (1 - pineness(x, z) * 0.7) * smoothstep(0.4, 0.6, fbm(x * 0.03, z * 0.03, 2, 21))) continue;
     fernItems.push({ x, z, y: groundY(x, z) });
@@ -565,7 +633,7 @@ function buildGround() {
   const hd = new THREE.IcosahedronGeometry(0.04, 0); hd.scale(1, 0.5, 1); hd.translate(0, 0.31, 0);
   const flowerGeo = merge([{ geom: st, color: 0x3a6a2a }, { geom: hd, color: 0xffffff }]);
   const fl = [];
-  for (let i = 0; i < 20000 && fl.length < 3500; i++) {
+  for (let i = 0; i < 20000 && fl.length < 3500 * Math.max(LQ, 0.6); i++) {
     const x = rr(-165, 165), z = rr(-165, 165);
     if (!isClearing(x, z) || Math.hypot(x, z) > 166) continue;
     fl.push({ x, z, y: groundY(x, z) });
@@ -581,7 +649,7 @@ function buildGround() {
     return { geom: g, color: (x, y, z, nx, ny) => tmpC.setRGB(1, 1, 1).multiplyScalar(0.45 + 0.45 * (ny * .5 + .5) + hash2(x * 40, y * 40, z * 40) * 0.15) };
   });
   const bushes = [];
-  for (let i = 0; i < 20000 && bushes.length < 3200; i++) {
+  for (let i = 0; i < 20000 && bushes.length < 3200 * Math.max(LQ, 0.5); i++) {
     const x = rr(-165, 165), z = rr(-165, 165);
     if (Math.hypot(x, z) > 166 || Math.hypot(x, z) < 11 || isClearing(x, z) || rand() > 0.5) continue;
     bushes.push({ x, z, y: groundY(x, z) - 0.05, s: rr(0.6, 1.5) });
@@ -594,7 +662,7 @@ function buildGround() {
   // fallen leaves
   const lf = new THREE.PlaneGeometry(0.16, 0.11); lf.rotateX(-Math.PI / 2); lf.translate(0, 0.02, 0);
   const leaves = [];
-  for (let i = 0; i < 60000 && leaves.length < 26000; i++) {
+  for (let i = 0; i < 60000 && leaves.length < 26000 * LQ; i++) {
     const x = rr(-165, 165), z = rr(-165, 165); if (Math.hypot(x, z) > 166) continue;
     if (isClearing(x, z) ? rand() > 0.12 : rand() > 1 - pineness(x, z) * 0.85) continue;
     leaves.push({ x, z, y: groundY(x, z) });
@@ -705,7 +773,7 @@ const pollen = makeMotes(260, 0xfff6d0, 60, 5.0);
 
 /* ================= weather: rain streaks, splashes ================= */
 let wet = 0; // how soaked the forest is; lags behind the rain itself
-const RAIN_N = 6500, rainGeo = new THREE.BufferGeometry();
+const RAIN_N = MOBILE ? 3000 : 6500, rainGeo = new THREE.BufferGeometry();
 {
   const p = new Float32Array(RAIN_N * 6), tip = new Float32Array(RAIN_N * 2);
   for (let i = 0; i < RAIN_N; i++) { const x = rr(0, 60), y = rand(), z = rr(0, 60); p.set([x, y, z, x, y, z], i * 6); tip[i * 2 + 1] = 1; }
@@ -1408,7 +1476,7 @@ function renderGuide() {
       <div class="row"><span class="badge ${TAGTXT[s.tag]}">${k ? s.edible : '?'}</span><span class="badge">${s.rarity}</span>${k ? `<span class="badge">¥${s.value}</span>` : ''}</div>
       <p>📍 ${s.habitat}</p>${k ? `<p>${s.desc}</p>` : ''}</div>`;
   }).join('');
-  $('#guideHint').textContent = `按 Tab 关闭 · 已发现 ${state.discovered.size}/${SPECIES.length} · 剪影为尚未发现的种类，提示是它们的栖息地`;
+  $('#guideHint').textContent = `${K('按 Tab', '点任意处')}关闭 · 已发现 ${state.discovered.size}/${SPECIES.length} · 剪影为尚未发现的种类，提示是它们的栖息地`;
 }
 
 /* ================= thumbnails ================= */
@@ -1440,7 +1508,7 @@ function pick(m) {
   if (first) { state.discovered.add(sp.id); toast(sp); setTimeout(() => Snd.discover(), 200); if (state.discovered.size === SPECIES.length) setTimeout(() => msg('🎉 图鉴全部集齐！你是真正的森林之主！', 5000), 1500); }
   floatText(`${sp.value >= 0 ? '+' : ''}${sp.value} ${sp.name}`, sp.value < 0 ? '#ff7a6a' : (sp.tag === 'legend' ? '#ffd86b' : '#fff3c8'));
   if (sp.value < 0 && !first) msg(`${sp.name}有毒，会让篮子贬值！`, 1800);
-  const h = $('#eatHint'); h.innerHTML = `<span class="key">Q</span>尝一口 ${sp.name}`; h.classList.add('on'); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('on'), 3500);
+  const h = $('#eatHint'); h.innerHTML = `<span class="key">${K('Q', '尝尝')}</span>尝一口 ${sp.name}`; h.classList.add('on'); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('on'), 3500);
   refreshBasket();
 }
 function eat() {
@@ -1558,22 +1626,85 @@ document.addEventListener('pointerlockchange', () => {
   state.locked = document.pointerLockElement === canvas;
   $('#pause').classList.toggle('hidden', state.locked || !state.started || state.guide);
 });
-function lock() { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
+function lock() { if (MOBILE) { state.locked = true; return; } try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
 $('#pause').addEventListener('click', lock);
 function toggleGuide() {
   state.guide = !state.guide;
   $('#guide').classList.toggle('hidden', !state.guide);
-  if (state.guide) { renderGuide(); $('#pause').classList.add('hidden'); document.exitPointerLock(); }
+  if (state.guide) { renderGuide(); $('#pause').classList.add('hidden'); if (MOBILE) state.locked = false; else if (document.exitPointerLock) document.exitPointerLock(); }
   else { lock(); setTimeout(() => { if (!state.locked && !state.guide && state.started) $('#pause').classList.remove('hidden'); }, 400); }
 }
 $('#guide').addEventListener('click', () => { if (state.guide) toggleGuide(); });
 $('#go').addEventListener('click', () => {
   Snd.init(); state.started = true; $('#start').classList.add('hidden'); $('#hud').classList.remove('hidden'); lock();
+  if (MOBILE) { $('#touch').classList.remove('hidden'); try { const fs = document.documentElement.requestFullscreen; if (fs) fs.call(document.documentElement).catch(() => { }); } catch (e) { } }
   player.y = groundY(player.x, player.z);
   setTimeout(() => msg('欢迎来到秋天的森林。四处走走，找找蘑菇吧！', 3500), 600);
-  setTimeout(() => msg('小技巧：按 F 用鼻子嗅一嗅，附近的蘑菇会被标出来', 4000), 5200);
-  setTimeout(() => msg('想听雨吗？按 Y 呼唤一场雨（戴上耳机更好）。对着蘑菇按 R 可以拍拍它。', 4500), 10000);
+  setTimeout(() => msg(K('小技巧：按 F 用鼻子嗅一嗅，附近的蘑菇会被标出来', '小技巧：点「嗅探」用鼻子嗅一嗅，附近的蘑菇会被标出来'), 4000), 5200);
+  setTimeout(() => msg(K('想听雨吗？按 Y 呼唤一场雨（戴上耳机更好）。对着蘑菇按 R 可以拍拍它。', '想听雨吗？点「下雨」呼唤一场雨（戴上耳机更好）。对着蘑菇点「拍拍」可以拍拍它。'), 4500), 10000);
 });
+
+/* ================= touch controls ================= */
+const stick = { on: false, id: null, ox: 0, oy: 0, x: 0, y: 0 };
+const tbPick = $('#tbPick'), tbRain = $('#tbRain');
+if (MOBILE) {
+  $('.ctrl').style.display = 'none'; $('#ctrlTouch').style.display = '';
+  $('.tip').textContent = '提示：横屏玩更舒服。大树根下、树干上、倒木上、空地里，不同蘑菇长在不同地方。下雨时蘑菇会在你身边冒出来——戴上耳机听雨吧（iPhone 请关掉静音键）。';
+  const R = 55, stEl = $('#stick'), knob = $('#knob'), look = { id: null, x: 0, y: 0, t: 0, moved: 0 };
+  const stickHome = () => { stEl.style.left = stEl.style.top = stEl.style.bottom = ''; knob.style.transform = ''; stEl.classList.remove('on'); };
+  const tz = $('#tz');
+  tz.addEventListener('touchstart', e => {
+    e.preventDefault(); if (Snd.ctx && Snd.ctx.state !== 'running') Snd.ctx.resume();
+    for (const t of e.changedTouches) {
+      if (t.clientX < innerWidth * 0.42 && stick.id === null) {
+        Object.assign(stick, { id: t.identifier, on: true, ox: t.clientX, oy: t.clientY, x: 0, y: 0 });
+        stEl.style.left = t.clientX + 'px'; stEl.style.top = (t.clientY - 60) + 'px'; stEl.style.bottom = 'auto'; stEl.classList.add('on');
+      } else if (look.id === null) Object.assign(look, { id: t.identifier, x: t.clientX, y: t.clientY, t: e.timeStamp, moved: 0 });
+    }
+  }, { passive: false });
+  tz.addEventListener('touchmove', e => {
+    e.preventDefault();
+    for (const t of e.changedTouches) {
+      if (t.identifier === stick.id) {
+        let dx = t.clientX - stick.ox, dy = t.clientY - stick.oy; const d = Math.hypot(dx, dy);
+        if (d > R) { dx *= R / d; dy *= R / d; }
+        stick.x = dx / R; stick.y = dy / R; knob.style.transform = `translate(${dx}px,${dy}px)`;
+      } else if (t.identifier === look.id) {
+        const dx = t.clientX - look.x, dy = t.clientY - look.y; look.x = t.clientX; look.y = t.clientY; look.moved += Math.abs(dx) + Math.abs(dy);
+        if (state.locked && !state.fainting) { player.yaw -= dx * 0.0062; player.pitch = clamp(player.pitch - dy * 0.0062, -1.45, 1.45); }
+      }
+    }
+  }, { passive: false });
+  const tend = e => {
+    for (const t of e.changedTouches) {
+      if (t.identifier === stick.id) { stick.id = null; stick.on = false; stick.x = stick.y = 0; stickHome(); }
+      else if (t.identifier === look.id) {
+        look.id = null;
+        if (e.timeStamp - look.t < 600 && look.moved < 14 && state.locked && !state.fainting && target) pick(target);
+      }
+    }
+  };
+  tz.addEventListener('touchend', tend); tz.addEventListener('touchcancel', tend);
+  const act = {
+    pick: () => pick(target), pat: () => pat(target), eat: () => eat(), sense: () => sense(),
+    rain: () => setRain(!state.rainTarget), guide: () => toggleGuide(),
+    jump: () => { keys.Space = true; setTimeout(() => keys.Space = false, 160); },
+  };
+  for (const b of document.querySelectorAll('.tb')) {
+    const a = b.dataset.a;
+    b.addEventListener('touchstart', e => {
+      e.preventDefault(); e.stopPropagation(); b.classList.add('down');
+      if (Snd.ctx && Snd.ctx.state !== 'running') Snd.ctx.resume();
+      if (a === 'fast') { keys.KeyN = true; return; }
+      if (a === 'guide') { if (state.started && !state.fainting) act.guide(); return; }
+      if (state.locked && !state.fainting) act[a]();
+    }, { passive: false });
+    const up = e => { b.classList.remove('down'); if (a === 'fast') keys.KeyN = false; };
+    b.addEventListener('touchend', up); b.addEventListener('touchcancel', up);
+    b.addEventListener('click', e => { if (!('ontouchstart' in window)) { if (a === 'fast') return; if (a === 'guide') act.guide(); else if (state.locked) act[a](); } });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { for (const k in keys) keys[k] = false; stick.on = false; stick.id = null; stickHome(); } });
+}
 
 /* ================= environment update ================= */
 let night = 0;
@@ -1636,11 +1767,12 @@ function updateEnv(dt) {
 /* ================= player ================= */
 let lastStep = 0;
 function updatePlayer(dt) {
-  const run = (keys.ShiftLeft || keys.ShiftRight) && player.stamina > 1;
-  let mx = 0, mz = 0;
+  let mx = 0, mz = 0, amag = 1;
   if (keys.KeyW || keys.ArrowUp) mz -= 1; if (keys.KeyS || keys.ArrowDown) mz += 1; if (keys.KeyA || keys.ArrowLeft) mx -= 1; if (keys.KeyD || keys.ArrowRight) mx += 1;
+  if (stick.on) { mx = stick.x; mz = stick.y; amag = Math.min(1, Math.hypot(mx, mz)); if (amag < 0.12) mx = mz = amag = 0; }
+  const run = (keys.ShiftLeft || keys.ShiftRight || (stick.on && amag > 0.93)) && player.stamina > 1;
   const len = Math.hypot(mx, mz);
-  let speed = 4.3;
+  let speed = 4.3 * (stick.on ? Math.max(0.35, amag) : 1);
   if (run && len) { speed = 7.8; player.stamina = Math.max(0, player.stamina - dt * 16); } else player.stamina = Math.min(100, player.stamina + dt * 11);
   if (state.poison > 0) speed *= 0.55;
   if (state.sick > 0) speed *= 0.6;
@@ -1705,11 +1837,11 @@ function updateShrooms(dt) {
   const pr = $('#prompt');
   if (target) {
     const known = state.discovered.has(target.sp.id);
-    pr.innerHTML = `<b>E</b>采摘 ${known ? target.sp.name : '未知的蘑菇'} &nbsp; <b>R</b>拍拍`;
-    pr.classList.add('on'); $('#cross').classList.add('on');
+    pr.innerHTML = MOBILE ? `${known ? target.sp.name : '未知的蘑菇'} · 点屏幕采摘` : `<b>E</b>采摘 ${known ? target.sp.name : '未知的蘑菇'} &nbsp; <b>R</b>拍拍`;
+    pr.classList.add('on'); $('#cross').classList.add('on'); if (MOBILE) tbPick.classList.add('on');
     targetRing.visible = !target.sp.trunk; targetRing.position.set(target.x, target.y + 0.04, target.z);
     targetRing.scale.setScalar(target.s * (1 + 0.12 * Math.sin(state.now * 6)));
-  } else { pr.classList.remove('on'); $('#cross').classList.remove('on'); targetRing.visible = false; }
+  } else { pr.classList.remove('on'); $('#cross').classList.remove('on'); targetRing.visible = false; if (MOBILE) tbPick.classList.remove('on'); }
   // pick animation
   for (const m of picking) {
     m.anim += dt / 0.45; const t = Math.min(1, m.anim);
@@ -1774,12 +1906,13 @@ function drawRadar() {
 }
 let hudT = 0, lastFilter = '';
 function updateHUD(dt) {
+  if (MOBILE) { const t = state.rainTarget ? '放晴' : '下雨'; if (tbRain.textContent !== t) tbRain.textContent = t; }
   hudT -= dt; if (hudT > 0) return; hudT = 0.1;
   const h = Math.floor(state.hour), mnt = Math.floor((state.hour - h) * 60);
   $('#clockText').textContent = `第 ${state.day} 天  ${String(h).padStart(2, '0')}:${String(mnt).padStart(2, '0')}`;
   $('#clockIcon').textContent = state.rain > 0.3 ? '🌧️' : night > 0.5 ? '🌙' : (state.hour < 8 || state.hour > 17 ? '🌅' : '☀️');
   $('#hpBar').style.width = player.hp + '%'; $('#stBar').style.width = player.stamina + '%';
-  $('#senseCd').textContent = state.senseCd > 0 ? `嗅探冷却 ${Math.ceil(state.senseCd)}s` : 'F 嗅探就绪';
+  $('#senseCd').textContent = state.senseCd > 0 ? `嗅探冷却 ${Math.ceil(state.senseCd)}s` : K('F 嗅探就绪', '嗅探就绪');
   drawRadar();
 }
 function updateEffects(dt) {
