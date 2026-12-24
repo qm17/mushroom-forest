@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林间采菌记 · 蘑菇清单</title>
+<style>
+:root{--bg:#0f1a12;--bg2:#16241a;--ink:#f4efe2;--dim:#b9b39f;--gold:#ffcf5a;--line:rgba(255,240,200,.14);
+  --ok:#7ed37a;--warn:#ffb648;--bad:#ff6a55;--deadly:#d77bff;--legend:#ffd86b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+header{background:radial-gradient(ellipse at 50% 0%,#2c4a2f,var(--bg) 70%);padding:40px 16px 28px;text-align:center}
+h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.1;letter-spacing:4px;font-weight:800;
+  background:linear-gradient(180deg,#fff6d8,#ffc85a 60%,#e2852a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);margin:10px auto 22px;max-width:620px}
+#parade{display:flex;flex-wrap:wrap;justify-content:center;gap:0;max-width:900px;margin:0 auto 22px}
+#parade img{width:clamp(38px,8vw,64px);height:auto;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.play{display:inline-block;padding:12px 30px;border-radius:40px;background:linear-gradient(180deg,#ffe08a,#f0a83a);color:#1d2a16;font-weight:800;font-size:17px;letter-spacing:2px;text-decoration:none;min-height:44px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,26,18,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:8px 16px}
+nav a{flex:none;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 40px}
+section{margin-top:30px}
+h2{font-size:24px;margin:0 0 4px}
+.hint{color:var(--dim);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.card img{width:96px;height:96px}
+.card h3{margin:0;font-size:19px;line-height:1.3}
+.latin{font-size:12px;font-style:italic;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.b{font-size:12px;padding:1px 8px;border-radius:8px;background:rgba(255,255,255,.08)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.toxic{color:var(--bad)}.deadly{color:var(--deadly)}.legend{color:var(--legend)}
+.where{font-size:15px;margin:4px 0}
+.where b{color:var(--gold);font-weight:600}
+.desc{font-size:13px;color:var(--dim);margin:4px 0 0}
+.eat{font-size:13px;margin:6px 0 0;color:#e8dcc0}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.tip{padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.tip b{display:block;color:var(--gold);margin-bottom:2px}
+.warnbox{margin-top:30px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,106,85,.4);background:rgba(255,106,85,.08);font-size:14px}
+footer{text-align:center;padding:10px 16px 40px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>蘑菇清单</h1>
+  <p class="sub">《林间采菌记》里的 20 种蘑菇：长在哪、怎么找、能不能吃。图鉴里还是黑色剪影的那种，就在这里查它的栖息地。</p>
+  <div id="parade"></div>
+  <a class="play" href="./">回到森林 →</a>
+</header>
+<nav><div class="scroll">
+  <a href="#ground">地上</a><a href="#root">大树根部</a><a href="#trunk">树干上</a><a href="#log">倒木上</a><a href="#tips">找菇技巧</a>
+</div></nav>
+<main>
+  <section id="ground"><h2>长在地上</h2><p class="hint">低头看。松林、阔叶林、空地，各有各的蘑菇。</p><div class="grid"></div></section>
+  <section id="root"><h2>长在大树根部</h2><p class="hint">绕着大树的板根转一圈。</p><div class="grid"></div></section>
+  <section id="trunk"><h2>长在树干上</h2><p class="hint">抬头看！走到树干跟前才能采到。</p><div class="grid"></div></section>
+  <section id="log"><h2>长在倒木上</h2><p class="hint">倒在地上的朽木，白天和夜里长的不一样。</p><div class="grid"></div></section>
+  <section id="tips"><h2>找菇技巧</h2><div class="tips">
+    <div class="tip"><b>嗅探</b>点「嗅探」（电脑按 F），附近的蘑菇会在雷达上亮出来。有冷却时间。</div>
+    <div class="tip"><b>下雨</b>点「下雨」（电脑按 Y）。雨天蘑菇长得飞快，还会在你身边冒出新的。</div>
+    <div class="tip"><b>打雷之后</b>雷声过后，空地上容易冒出鸡枞——「雷响菌出」。</div>
+    <div class="tip"><b>等到天黑</b>按住「快进」（电脑按住 N）。荧光小菇只在夜里出现，会在倒木上发绿光。天黑了打开手电筒（电脑按 L）。</div>
+    <div class="tip"><b>地图</b>点「地图」（电脑按 M）看看自己在哪、营地和大树在哪。</div>
+    <div class="tip"><b>尝一口</b>对准蘑菇点「尝尝」（电脑按 Q）。好吃的会回血，30 秒内奔跑不累；传说级还能清空嗅探冷却。毒蘑菇后果自负。</div>
+    <div class="tip"><b>拍拍蘑菇</b>拍一拍会飘出孢子，过一会儿附近会长出小蘑菇。</div>
+    <div class="tip"><b>传说级</b>松茸、竹荪全图只有 4 朵，猴头菇 5 朵，灵芝 6 朵。采完会慢慢重新长出来。</div>
+  </div></section>
+  <div class="warnbox">游戏里的「尝一口」只是游戏效果。现实中野生蘑菇很难凭外观分辨，毒鹅膏这类剧毒菌可致命——别自己采来吃。</div>
+</main>
+<footer>每次进入森林，蘑菇都会换位置。<a href="./">回到森林</a></footer>
+<script>
+{
+const SP = [{"id": "chanterelle", "name": "鸡油菌", "latin": "Cantharellus cibarius", "edible": "可食", "tag": "ok", "value": 15, "rarity": "常见", "count": 34, "habitat": "阔叶林中的橡树、白桦树根附近", "desc": "金黄色喇叭状，菌盖下是钝圆的“假褶”。闻起来有淡淡的杏子香。", "eat": "带着杏香的鲜甜，体力恢复了！", "where": "ground", "night": false}, {"id": "porcini", "name": "牛肝菌", "latin": "Boletus edulis", "edible": "可食", "tag": "ok", "value": 40, "rarity": "少见", "count": 16, "habitat": "松林和白桦林下", "desc": "正式中文名叫「美味牛肝菌」。敦实的大菌柄，菌盖下是海绵状的菌管而不是菌褶。意大利人叫它 Porcini——“小猪”。", "eat": "肉质厚实，坚果般的香气！", "where": "ground", "night": false}, {"id": "flyagaric", "name": "毒蝇伞", "latin": "Amanita muscaria", "edible": "有毒", "tag": "toxic", "value": -30, "rarity": "常见", "count": 22, "habitat": "松树、白桦树下", "desc": "童话里的红底白点蘑菇。含蝇蕈醇，会导致幻觉、呕吐和意识混乱。", "eat": "世界开始旋转……颜色在跳舞……", "where": "ground", "night": false}, {"id": "deathcap", "name": "毒鹅膏", "latin": "Amanita phalloides", "edible": "剧毒", "tag": "deadly", "value": -80, "rarity": "少见", "count": 14, "habitat": "阔叶林，尤其是橡树下", "desc": "灰绿色菌盖、白色菌褶，有菌环和杯状菌托。全球九成蘑菇中毒死亡由它造成，半个就能致命。", "eat": "……腹中剧痛。你犯了一个致命的错误。", "where": "ground", "night": false}, {"id": "morel", "name": "羊肚菌", "latin": "Morchella esculenta", "edible": "可食·需熟", "tag": "warn", "value": 80, "rarity": "稀有", "count": 8, "habitat": "林间空地的边缘", "desc": "菌盖布满蜂窝状凹坑，像翻过来的羊肚，内部中空。必须彻底煮熟。", "eat": "生羊肚菌……肚子有点不舒服。", "where": "ground", "night": false}, {"id": "shiitake", "name": "香菇", "latin": "Lentinula edodes", "edible": "可食", "tag": "ok", "value": 12, "rarity": "常见", "count": 20, "habitat": "倒在地上的朽木上", "desc": "深褐色菌盖上点缀白色鳞片，长在腐木上。晒干后香菇嘌呤让香气翻倍。", "eat": "朴实的鲜香。", "where": "log", "night": false}, {"id": "matsutake", "name": "松茸", "latin": "Tricholoma matsutake", "edible": "可食", "tag": "legend", "value": 150, "rarity": "传说", "count": 4, "habitat": "老松树根部，半埋在松针下", "desc": "拥有独特的“松茸醇”香气，与松树根共生，至今无法人工栽培——菌中之王。", "eat": "松林的香气在口中绽放！满血复活！", "where": "ground", "night": false}, {"id": "jizong", "name": "鸡枞", "latin": "Termitomyces eurrhizus", "edible": "可食", "tag": "legend", "value": 70, "rarity": "稀有", "count": 8, "habitat": "林间空地，与地下白蚁巢共生", "desc": "菌盖中央有尖尖的“斗笠”，菌柄修长扎根很深。云南人心中的山珍。", "eat": "鲜得眉毛都要掉了！", "where": "ground", "night": false}, {"id": "jianshouqing", "name": "见手青", "latin": "Lanmaoa asiatica", "edible": "需熟食", "tag": "warn", "value": 35, "rarity": "少见", "count": 14, "habitat": "松林与混交林", "desc": "手一碰、刀一切就会变蓝。必须大火炒透，否则——你会“看见小人”。", "eat": "没炒熟……你看见了小人在跳舞！", "where": "ground", "night": false}, {"id": "blewit", "name": "紫丁香蘑", "latin": "Lepista nuda", "edible": "可食", "tag": "ok", "value": 25, "rarity": "少见", "count": 16, "habitat": "阔叶林厚厚的落叶层", "desc": "通体淡紫，带清新的果香。秋末出现在落叶堆里，常长成“仙女环”。", "eat": "有一丝水果的清甜。", "where": "ground", "night": false}, {"id": "inkcap", "name": "毛头鬼伞", "latin": "Coprinus comatus", "edible": "可食", "tag": "ok", "value": 10, "rarity": "常见", "count": 30, "habitat": "草地与林间空地", "desc": "像一顶毛茸茸的白色法官假发。成熟后会自溶成黑色“墨汁”，古人真拿它写字。嫩的时候就是菜市场里的“鸡腿菇”。", "eat": "嫩滑可口，原来这就是鸡腿菇！", "where": "ground", "night": false}, {"id": "mycena", "name": "荧光小菇", "latin": "Mycena chlorophos", "edible": "不可食", "tag": "warn", "value": 50, "rarity": "夜间", "count": 26, "habitat": "倒木上，只在夜里现身", "desc": "体内的荧光素酶让它在黑暗中发出幽幽绿光，用来吸引昆虫帮忙传播孢子。", "eat": "你的嘴巴在发光……", "where": "log", "night": true}, {"id": "bamboo", "name": "竹荪", "latin": "Phallus indusiatus", "edible": "可食", "tag": "legend", "value": 120, "rarity": "传说", "count": 4, "habitat": "阴暗潮湿的阔叶林深处", "desc": "“菌中皇后”。洁白的网状菌裙从菌盖下垂落，宛如一袭婚纱。", "eat": "脆嫩爽口，宛若仙品！", "where": "ground", "night": false}, {"id": "honey", "name": "蜜环菌", "latin": "Armillaria mellea", "edible": "需熟食", "tag": "warn", "value": 18, "rarity": "常见", "count": 14, "habitat": "大树根部和树桩旁，一簇一簇", "desc": "蜜黄色的一大簇。地下的菌索能绵延数公里，夜里还会发出微弱的“狐火”。", "eat": "生的蜜环菌……肚子咕噜咕噜响。", "where": "root", "night": false}, {"id": "lingzhi", "name": "灵芝", "latin": "Ganoderma lingzhi", "edible": "药用", "tag": "legend", "value": 90, "rarity": "稀有", "count": 6, "habitat": "老阔叶树的根部", "desc": "菌盖像涂了一层清漆，红褐发亮，带一圈圈环纹。自古被当作“仙草”。", "eat": "苦……但浑身都舒坦了。", "where": "root", "night": false}, {"id": "sulphur", "name": "硫磺菌", "latin": "Laetiporus sulphureus", "edible": "需熟食", "tag": "warn", "value": 45, "rarity": "少见", "count": 10, "habitat": "橡树树干上，离地一两米", "desc": "橙黄色的大架子层层叠叠。炒熟了口感像鸡肉，英文叫它“林中之鸡”。", "eat": "生的硫磺菌……胃里翻江倒海。", "where": "trunk", "night": false}, {"id": "turkeytail", "name": "云芝", "latin": "Trametes versicolor", "edible": "药用", "tag": "ok", "value": 8, "rarity": "常见", "count": 16, "habitat": "各种树干上", "desc": "一圈圈彩色环纹，像火鸡展开的尾巴。太硬了不能直接吃，常用来煮茶。", "eat": "嚼不动……像在嚼皮带。", "where": "trunk", "night": false}, {"id": "artistconk", "name": "树舌灵芝", "latin": "Ganoderma applanatum", "edible": "不可食", "tag": "warn", "value": 20, "rarity": "常见", "count": 10, "habitat": "大树树干的下部", "desc": "巨大的扁平架子。白色的背面一划就留下褐色字迹，人称“艺术家的菌”。", "eat": "硬得像木板，牙都要崩了。", "where": "trunk", "night": false}, {"id": "oyster", "name": "平菇", "latin": "Pleurotus ostreatus", "edible": "可食", "tag": "ok", "value": 12, "rarity": "常见", "count": 12, "habitat": "阔叶树的树干上，层层叠叠", "desc": "贝壳形的菌盖侧生在树上。它还会用菌丝“捕食”线虫来补充氮。", "eat": "滑嫩鲜甜。", "where": "trunk", "night": false}, {"id": "hericium", "name": "猴头菇", "latin": "Hericium erinaceus", "edible": "可食", "tag": "legend", "value": 70, "rarity": "稀有", "count": 5, "habitat": "老橡树树干的伤口处", "desc": "一团雪白的“冰柱”垂下来，像猴子的脑袋。传统“八珍”之一。", "eat": "像吃了一口鲜美的云。", "where": "trunk", "night": false}];
+const TAG = { ok: ['ok', '可放心采'], warn: ['warn', '小心'], toxic: ['toxic', '有毒'], deadly: ['deadly', '剧毒'], legend: ['legend', '珍稀'] };
+const cls = s => s.tag === 'legend' ? 'legend' : /剧毒/.test(s.edible) ? 'deadly' : /有毒/.test(s.edible) ? 'toxic' : /需|不可|药用/.test(s.edible) ? 'warn' : 'ok';
+document.getElementById('parade').innerHTML = SP.map(s => `<img src="img/${s.id}.png" alt="${s.name}" title="${s.name}">`).join('');
+for (const w of ['ground', 'root', 'trunk', 'log']) {
+  document.querySelector(`#${w} .grid`).innerHTML = SP.filter(s => s.where === w).map(s => `
+    <div class="card" id="sp-${s.id}">
+      <img src="img/${s.id}.png" alt="${s.name}" loading="lazy">
+      <div>
+        <h3>${s.name}</h3><div class="latin">${s.latin}</div>
+        <div class="row"><span class="b ${cls(s)}">${s.edible}</span><span class="b">${s.rarity}${s.count <= 8 ? ' · 全图 ' + s.count + ' 朵' : ''}</span><span class="b">${s.value >= 0 ? '¥' + s.value : '扣 ¥' + (-s.value)}</span>${s.night ? '<span class="b legend">只在夜里</span>' : ''}</div>
+        <p class="where"><b>在哪找：</b>${s.habitat}</p>
+        <p class="desc">${s.desc}</p>
+        <p class="eat">尝一口：${s.eat}</p>
+      </div>
+    </div>`).join('');
+}
+}
+</script>
+</body>
+</html>
